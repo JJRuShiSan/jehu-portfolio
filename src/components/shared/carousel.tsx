@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { TONES } from "@/components/shared/section";
 import type { SectionTone } from "@/lib/site";
 
@@ -21,6 +21,10 @@ const CONTROLS = {
   dark: { counter: "text-text", dot: "border-text/70", dotActive: "border-text bg-text" },
   light: { counter: "text-bg", dot: "border-bg", dotActive: "border-bg bg-bg" },
 } as const;
+
+// Whether the slide around a component is the active one. True outside a carousel (and for a single card).
+const ActiveSlideContext = createContext(true);
+export const useIsActiveSlide = () => useContext(ActiveSlideContext);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -139,7 +143,7 @@ export function Carousel({ label, noun, tone, items }: CarouselProps) {
               onFocus={index === active ? undefined : () => scrollToSlide(index)}
               className="carousel-slide"
             >
-              {item.content}
+              <ActiveSlideContext value={index === active}>{item.content}</ActiveSlideContext>
             </div>
           ))}
         </div>

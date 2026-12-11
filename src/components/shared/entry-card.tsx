@@ -12,18 +12,27 @@ const FRAME = "aspect-[2/1] w-full rounded-lg border border-button-border lg:h-[
  * (picture on top on smaller screens). Always dark, so it reads on both band tones.
  */
 export function EntryCard({ entry, className = "" }: { entry: Entry; className?: string }) {
-  const { title, meta, period, summary, highlights, tags, image, links } = entry;
+  const { title, meta, period, summary, highlights, tags, images, links } = entry;
 
   return (
     <Card className={`grid content-start gap-6 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-10 ${className}`}>
-      {image ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          placeholder="blur"
-          sizes="(min-width: 1024px) 400px, 90vw"
-          className={`${FRAME} object-cover`}
-        />
+      {images && images.length > 0 ? (
+        <div className="flex flex-col gap-5">
+          {images.map((image) => (
+            <figure key={image.src.src} className="flex flex-col gap-2">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                placeholder="blur"
+                sizes="(min-width: 1024px) 400px, 90vw"
+                className={`${FRAME} ${image.fit === "contain" ? "bg-bg object-contain" : "object-cover"}`}
+              />
+              {image.caption && (
+                <figcaption className="text-base text-text/70 italic">{image.caption}</figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
       ) : (
         <div
           aria-hidden="true"

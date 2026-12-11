@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
 import fesDevice from "@/assets/fes-device.png";
+import articleWorkflow from "@/assets/techflow-article-workflow.png";
+import linkedinWorkflow from "@/assets/techflow-linkedin-workflow.png";
 
 export const ABOUT = {
   greeting: "Hi, I am Jehu Ruiz!",
@@ -23,13 +25,23 @@ export const CONTACT = {
 
 export type EntryLink = { label: string; href: string };
 
+/** A real screenshot (static import from src/assets). No stock or placeholder images. */
+export type EntryImage = {
+  src: StaticImageData;
+  alt: string;
+  /** Shown under the picture. */
+  caption?: string;
+  /** "contain" shows the whole picture (diagrams, screenshots); the default "cover" fills the frame. */
+  fit?: "cover" | "contain";
+};
+
 /** One Experience or Projects card. Optional fields simply don't render when left out. */
 export type Entry = {
   /** Stable slug: React key and pagination target. */
   id: string;
   /** Required. Project name or job title. */
   title: string;
-  /** "Role · Organisation" (experience) or project type (e.g. "Thesis project"). */
+  /** Organisation (experience) or project type (e.g. "Thesis project"). */
   meta?: string;
   /** e.g. "Mar 2025 – Aug 2025". */
   period?: string;
@@ -39,13 +51,40 @@ export type Entry = {
   highlights?: readonly string[];
   /** Tech used. */
   tags?: readonly string[];
-  /** A real screenshot (static import from src/assets). No stock or placeholder images. */
-  image?: { src: StaticImageData; alt: string };
+  /** Pictures stacked on the left of the card. Leave out to show an "Image coming soon" frame. */
+  images?: readonly EntryImage[];
   /** Repo, demo, case study. Two at most. */
   links?: readonly EntryLink[];
 };
 
 export const EXPERIENCE: readonly Entry[] = [
+  {
+    id: "techflow",
+    title: "Junior Automation Engineer",
+    meta: "Techflow.ai GmbH",
+    period: "Jan 2026 – May 2026",
+    summary:
+      "Designed and developed AI-driven automation pipelines for content generation using n8n, integrating web search, source gathering, and LLM-based article production.",
+    highlights: [
+      "Article generator for a health-supplement client (System Developer, Feb – Mar 2026): searches the web for a topic, gathers reliable sources, and uses them as a reference base to produce well-grounded articles.",
+      "LinkedIn content generator (Project Lead, Mar – Apr 2026): creates profile-tailored posts and continuously improves output quality through an integrated feedback loop.",
+    ],
+    tags: ["n8n", "LLMs", "AI Automation", "Prompt Engineering"],
+    images: [
+      {
+        src: articleWorkflow,
+        alt: "n8n workflow for the article generator: research with web search, an article generation chain of AI agents, a final edit and quality check, image generation, and upload.",
+        caption: "Article generation workflow",
+        fit: "contain",
+      },
+      {
+        src: linkedinWorkflow,
+        alt: "n8n workflow for the LinkedIn content generator: an orchestrator agent with sub-agents, skills and a knowledge base, plus approval and image steps.",
+        caption: "LinkedIn content generation workflow",
+        fit: "contain",
+      },
+    ],
+  },
   {
     id: "fes-thesis",
     title: "Design and Development of a Low-Cost Functional Electrical Stimulation with Touch User Interface",
@@ -53,10 +92,12 @@ export const EXPERIENCE: readonly Entry[] = [
     period: "Jan 2025 – Dec 2025",
     summary:
       "This study presents the design and development of a low-cost and portable Functional Electrical Stimulation (FES) system that offers a Touch User Interface (TUI), replacing the current system that requires a desktop to navigate the entire system. The original system contains multiple large circuit boards, an expensive signal generator, and a text-based user interface that heavily relies on a desktop computer with specialized software, making it complicated for many who are inexperienced with navigating the system. Furthermore, it was only suitable for controlled laboratory research as it is impractical for daily clinical use. The newly developed system now uses a Raspberry Pi 4B for the TUI, a custom signal generator programmed using a Raspberry Pi Pico, together with the circuit that supplies power to the system, and a redesigned circuit in terms of size and components used, making it smaller and affordable compared to the original circuits. In terms of the performance of each circuit, the researchers ensured that each circuit could replicate the output from the original circuits, achieving the same or better output and successful finger flexion during testing. In conclusion, the circuits are redesigned to be cheaper and smaller while also making sure that the functionality remains the same, even with an intuitive TUI software, resulting in a more portable and accessible device. This study is a step toward providing stroke patients with accessible rehabilitation support, making it feasible for deployment in clinics and communities that lack rehabilitation resources.",
-    image: {
-      src: fesDevice,
-      alt: "FES device prototype: a touchscreen control unit showing the regAIn Biomedical start screen, with electrodes strapped to a forearm.",
-    },
+    images: [
+      {
+        src: fesDevice,
+        alt: "FES device prototype: a touchscreen control unit showing the regAIn Biomedical start screen, with electrodes strapped to a forearm.",
+      },
+    ],
   },
 ];
 
