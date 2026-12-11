@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import fesDevice from "@/assets/fes-device.png";
 
 export const ABOUT = {
   greeting: "Hi, I am Jehu Ruiz!",
@@ -32,7 +33,7 @@ export type Entry = {
   meta?: string;
   /** e.g. "Mar 2025 – Aug 2025". */
   period?: string;
-  /** Required. 280 characters or fewer, so the card never outgrows the viewport. */
+  /** Required. Long text is clamped with a "Read more" toggle on the card. */
   summary: string;
   /** Up to 3 concrete outcomes. */
   highlights?: readonly string[];
@@ -44,17 +45,22 @@ export type Entry = {
   links?: readonly EntryLink[];
 };
 
-// Placeholders until the real content is in.
 export const EXPERIENCE: readonly Entry[] = [
   {
-    id: "experience-1",
-    title: "Role title",
-    meta: "Role · Organisation",
-    period: "Start – End",
-    summary: "One or two sentences on what you built and what changed because of it.",
+    id: "fes-thesis",
+    title: "Design and Development of a Low-Cost Functional Electrical Stimulation with Touch User Interface",
+    meta: "University of San Carlos",
+    period: "Jan 2025 – Dec 2025",
+    summary:
+      "This study presents the design and development of a low-cost and portable Functional Electrical Stimulation (FES) system that offers a Touch User Interface (TUI), replacing the current system that requires a desktop to navigate the entire system. The original system contains multiple large circuit boards, an expensive signal generator, and a text-based user interface that heavily relies on a desktop computer with specialized software, making it complicated for many who are inexperienced with navigating the system. Furthermore, it was only suitable for controlled laboratory research as it is impractical for daily clinical use. The newly developed system now uses a Raspberry Pi 4B for the TUI, a custom signal generator programmed using a Raspberry Pi Pico, together with the circuit that supplies power to the system, and a redesigned circuit in terms of size and components used, making it smaller and affordable compared to the original circuits. In terms of the performance of each circuit, the researchers ensured that each circuit could replicate the output from the original circuits, achieving the same or better output and successful finger flexion during testing. In conclusion, the circuits are redesigned to be cheaper and smaller while also making sure that the functionality remains the same, even with an intuitive TUI software, resulting in a more portable and accessible device. This study is a step toward providing stroke patients with accessible rehabilitation support, making it feasible for deployment in clinics and communities that lack rehabilitation resources.",
+    image: {
+      src: fesDevice,
+      alt: "FES device prototype: a touchscreen control unit showing the regAIn Biomedical start screen, with electrodes strapped to a forearm.",
+    },
   },
 ];
 
+// Placeholders until the real content is in.
 export const PROJECTS: readonly Entry[] = Array.from({ length: 5 }, (_, i) => ({
   id: `project-${i + 1}`,
   title: `Project title ${i + 1}`,
