@@ -43,6 +43,8 @@ export function ExpandableText({ children, className = "" }: { children: string;
           type="button"
           aria-expanded={expanded}
           aria-controls={id}
+          // Only the active slide can expand; until it is in place the button is announced as unavailable.
+          aria-disabled={!isActive || undefined}
           onClick={() => isActive && setExpanded((prev) => !prev)}
           className="-mx-2 inline-flex min-h-11 items-center rounded-md px-2 text-base font-semibold text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:text-text hover:decoration-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
         >
