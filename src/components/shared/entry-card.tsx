@@ -25,7 +25,9 @@ export function EntryCard({ entry, className = "" }: { entry: Entry; className?:
                 alt={image.alt}
                 placeholder="blur"
                 sizes="(min-width: 1024px) 400px, 90vw"
-                className={`${FRAME} ${image.fit === "contain" ? "bg-bg object-contain" : "object-cover"}`}
+                // Inline style (not a class) so the blur placeholder uses the same fit as the loaded image.
+                style={{ objectFit: image.fit ?? "cover" }}
+                className={`${FRAME} ${image.fit === "contain" ? "bg-bg" : ""}`}
               />
               {image.caption && (
                 <figcaption className="text-base text-text/70 italic">{image.caption}</figcaption>
