@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* Brand gradients (fixed palette). Not colors, so they stay plain custom properties. */
+:root {
+  --button-hover: linear-gradient(to left, #bdb6a9 0%, #a79e8f 20%, transparent 60%);
+  --fade-out: linear-gradient(to right, transparent, #26211d 80%);
+}
+
+/* Brand colors (fixed palette) -> bg-bg, text-text, border-button-border, ... */
+@theme {
+  --color-bg: #26211d;
+  --color-bg-main: #7a7975; /* --text on this is ~3.7:1: large text only */
+  --color-bg-hover: #544e45;
+  --color-text: #edebe7;
+  --color-button-bg: #605a52;
+  --color-button-border: #544e45;
+  --color-button-hover-sm: #948b7e;
+  --color-button-active: #26211d;
+  --color-card-bg: #26211d;
+  --color-accent: #bdb6a9; /* light stop of --button-hover; used for the nav underline */
+
+  --animate-fade-in: fade-in 200ms ease-out both;
+  /* Scroll hint: bounces 3 times then stops (WCAG 2.2.2: no endless looping motion). */
+  --animate-nudge: nudge 1s ease-in-out 3;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(25%);
+    }
+  }
+}
+
+/* Font comes from next/font as a runtime variable, so resolve it inline. */
+@theme inline {
+  --font-serif: var(--font-eb-garamond), ui-serif, Georgia, serif;
+}
+
+/* Signature hover: a soft brand glow that follows the pointer. <GlowLink> sets --x/--y. */
+@utility glow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    /* Resolved here, not in :root, so the per-element --x/--y take effect. */
+    --glow-at: var(--x, 50%) var(--y, 50%);
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* --color-accent is #bdb6a9; #a79e8f is the mid stop of --button-hover. */
+    background-image: radial-gradient(
+      circle 9rem at var(--glow-at),
+      var(--color-accent) 0%,
+      #a79e8f 35%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  /* 0.45 peak keeps #edebe7 text at about 4.9:1 on #26211d. */
+  &:focus-visible::before {
+    opacity: 0.45;
+  }
+
+  /* Keyboard focus: centre the glow, unless the pointer is over the button. */
+  &:focus-visible:not(:hover)::before {
+    --glow-at: 50% 50%;
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      --glow-at: 50% 50%;
+      transition: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem; /* matches the sticky header (h-16) */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/*
+ * Carousel (carousel.tsx). The browser's own scroll-snap does the swiping. The active slide lines up
+ * with the max-w-6xl content (69rem) on wide screens; neighbours show in the side margins.
+ */
+@layer components {
+  .carousel-viewport {
+    container-type: inline-size; /* cqw = track width, so no 100vw scrollbar overflow */
+  }
+
+  .carousel-track {
+    --slide-w: min(100cqw - 4rem, 69rem);
+    position: relative; /* offsetLeft reference for scrollToSlide() */
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain; /* no browser back-swipe from trackpads */
+    scroll-snap-type: x mandatory;
+    padding-inline: calc((100cqw - var(--slide-w)) / 2);
+    scrollbar-width: none;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Height shared by slides and a lone card: about one screen minus nav, heading row and controls.
+     A minimum, not a fixed height, so content never clips. */
+  .carousel-slide,
+  .carousel-single {
+    display: grid; /* the card fills the slide; all slides stretch to the tallest */
+    min-block-size: clamp(22rem, 100svh - 18rem, 36rem);
+  }
+  @media (width >= 40rem) {
+    .carousel-slide,
+    .carousel-single {
+      min-block-size: clamp(24rem, 100svh - 22rem, 38rem);
+    }
+  }
+
+  .carousel-slide {
+    position: relative;
+    flex: none;
+    inline-size: var(--slide-w);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    view-timeline: --slide inline;
+    transition:
+      scale 300ms ease,
+      transform-origin 300ms ease;
+  }
+
+  /* Dims a slide's content without fading its surface: the overlay is the card's own colour. */
+  .carousel-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+    background: var(--color-card-bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  /* Fallback (and reduced motion): state set by carousel.tsx. Shrink towards the active slide. */
+  .carousel-slide[data-state="before"] {
+    scale: 0.92;
+    transform-origin: right center;
+  }
+  .carousel-slide[data-state="after"] {
+    scale: 0.92;
+    transform-origin: left center;
+  }
+  .carousel-slide:not([data-state="active"])::after {
+    opacity: 0.55;
+    pointer-events: auto; /* a click lands on the slide, which moves the carousel to it */
+    cursor: pointer;
+  }
+
+  /* Where supported: the scale and dim follow the swipe continuously. */
+  @supports (animation-timeline: view()) {
+    .carousel-slide {
+      animation: carousel-scale linear both;
+      animation-timeline: --slide;
+    }
+    .carousel-slide::after {
+      animation: carousel-dim linear both;
+      animation-timeline: --slide;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-slide,
+    .carousel-slide::after {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes carousel-scale {
+  0% {
+    scale: 0.92;
+    transform-origin: left center;
+  }
+  40%,
+  60% {
+    scale: 1;
+  }
+  100% {
+    scale: 0.92;
+    transform-origin: right center;
+  }
+}
+
+@keyframes carousel-dim {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  40%,
+  60% {
+    opacity: 0;
+  }
+}
