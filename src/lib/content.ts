@@ -53,11 +53,26 @@ export type Entry = {
   tags?: readonly string[];
   /** Pictures stacked on the left of the card. Leave out to show an "Image coming soon" frame. */
   images?: readonly EntryImage[];
+  /** No picture column at all (not even the "Image coming soon" frame); the text spans the card. */
+  textOnly?: boolean;
   /** Repo, demo, case study. Two at most. */
   links?: readonly EntryLink[];
 };
 
 export const EXPERIENCE: readonly Entry[] = [
+  {
+    id: "freelance",
+    title: "Freelance Software Developer",
+    meta: "Independent",
+    period: "Jun 2026 – Present",
+    textOnly: true,
+    summary:
+      "Built websites that meet what people want by aiding them and jotting down their needs.",
+    highlights: [
+      "Hender til deg: built a responsive, single-page web application with cross-browser compatible UI components, translating UI/UX designs into a card-based service catalog, map-integrated request forms, and a five-stage status tracker, while structuring the frontend for integration with a Supabase backend to support request submission and service status updates.",
+      "CindyScore: built a camera-based web application that tracks the progress of a user doing a Cindy workout, a timer-based workout of 5 pull-ups, 10 push-ups, and 15 squats in under 20 minutes.",
+    ],
+  },
   {
     id: "techflow",
     title: "Junior Automation Engineer",

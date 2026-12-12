@@ -12,11 +12,13 @@ const FRAME = "aspect-[2/1] w-full rounded-lg border border-button-border lg:h-[
  * (picture on top on smaller screens). Always dark, so it reads on both band tones.
  */
 export function EntryCard({ entry, className = "" }: { entry: Entry; className?: string }) {
-  const { title, meta, period, summary, highlights, tags, images, links } = entry;
+  const { title, meta, period, summary, highlights, tags, images, textOnly, links } = entry;
 
   return (
-    <Card className={`grid content-start gap-6 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-10 ${className}`}>
-      {images && images.length > 0 ? (
+    <Card
+      className={`grid content-start gap-6 ${textOnly ? "" : "lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-10"} ${className}`}
+    >
+      {textOnly ? null : images && images.length > 0 ? (
         <div className="flex flex-col gap-5">
           {images.map((image) => (
             <figure key={image.src.src} className="flex flex-col gap-2">
@@ -44,7 +46,8 @@ export function EntryCard({ entry, className = "" }: { entry: Entry; className?:
         </div>
       )}
 
-      <div className="flex min-w-0 flex-col gap-3">
+      {/* Text-only cards keep a readable line length instead of running the full card width. */}
+      <div className={`flex min-w-0 flex-col gap-3 ${textOnly ? "max-w-4xl" : ""}`}>
         {period && <p className="text-base tracking-[0.15em] text-text/70 uppercase">{period}</p>}
         <h3 className="text-2xl leading-tight font-medium text-balance sm:text-3xl">{title}</h3>
         {meta && <p className="text-xl text-accent italic">{meta}</p>}
