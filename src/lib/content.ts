@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import fesDevice from "@/assets/fes-device.png";
+import cindyPoster from "@/assets/cindyscore-poster.png";
 import articleWorkflow from "@/assets/techflow-article-workflow.png";
 import linkedinWorkflow from "@/assets/techflow-linkedin-workflow.png";
 
@@ -24,6 +25,16 @@ export const CONTACT = {
 } as const;
 
 export type EntryLink = { label: string; href: string };
+
+/** A deployed site shown across the top of a card: a poster screenshot, replaced by the live site on large screens. */
+export type EntryPreview = {
+  url: string;
+  /** Accessible name, e.g. "Live preview of CindyScore". */
+  title: string;
+  /** Real screenshot of the site at about 1040×455 (the preview's shape on a large screen). First frame and fallback. */
+  poster: StaticImageData;
+  posterAlt: string;
+};
 
 /** A real screenshot (static import from src/assets). No stock or placeholder images. */
 export type EntryImage = {
@@ -53,6 +64,8 @@ export type Entry = {
   tags?: readonly string[];
   /** Pictures stacked on the left of the card. Leave out to show an "Image coming soon" frame. */
   images?: readonly EntryImage[];
+  /** Live site across the top of the card (title and Visit Site in its bar, text below). Takes the place of `images`. */
+  preview?: EntryPreview;
   /** No picture column at all (not even the "Image coming soon" frame); the text spans the card. */
   textOnly?: boolean;
   /** Repo, demo, case study. Two at most. */
@@ -117,10 +130,25 @@ export const EXPERIENCE: readonly Entry[] = [
 ];
 
 // Placeholders until the real content is in.
-export const PROJECTS: readonly Entry[] = Array.from({ length: 5 }, (_, i) => ({
-  id: `project-${i + 1}`,
-  title: `Project title ${i + 1}`,
-  meta: "Project type",
-  summary: "One or two sentences on the problem, what you built, and the result.",
-  tags: ["Tech", "Tech"],
-}));
+export const PROJECTS: readonly Entry[] = [
+  {
+    id: "cindyscore",
+    title: "CindyScore",
+    meta: "Project type",
+    summary: "One or two sentences on the problem, what you built, and the result.",
+    tags: ["Tech", "Tech"],
+    preview: {
+      url: "https://cindyscore.vercel.app/",
+      title: "Live preview of CindyScore",
+      poster: cindyPoster,
+      posterAlt: "CindyScore home screen: the app logo above a large \"Get up, move, do Cindy\" heading.",
+    },
+  },
+  ...Array.from({ length: 4 }, (_, i) => ({
+    id: `project-${i + 2}`,
+    title: `Project title ${i + 2}`,
+    meta: "Project type",
+    summary: "One or two sentences on the problem, what you built, and the result.",
+    tags: ["Tech", "Tech"],
+  })),
+];
