@@ -67,7 +67,7 @@ export type Entry = {
   images?: readonly EntryImage[];
   /** Live site across the top of the card (title and Visit Site in its bar, text below). Takes the place of `images`. */
   preview?: EntryPreview;
-  /** A site preview that isn't ready: shows the card's bar and a "Live preview coming soon" frame, no link. */
+  /** A site preview that isn't ready: the card's bar with a Visit Site button that does nothing, over an empty frame. */
   previewSoon?: boolean;
   /** No picture column at all (not even the "Image coming soon" frame); the text spans the card. */
   textOnly?: boolean;
