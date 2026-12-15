@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import fesDevice from "@/assets/fes-device.png";
 import cindyPoster from "@/assets/cindyscore-poster.png";
+import henderPoster from "@/assets/hender-til-deg-poster.png";
 import articleWorkflow from "@/assets/techflow-article-workflow.png";
 import linkedinWorkflow from "@/assets/techflow-linkedin-workflow.png";
 
@@ -66,6 +67,8 @@ export type Entry = {
   images?: readonly EntryImage[];
   /** Live site across the top of the card (title and Visit Site in its bar, text below). Takes the place of `images`. */
   preview?: EntryPreview;
+  /** A site preview that isn't ready: shows the card's bar and a "Live preview coming soon" frame, no link. */
+  previewSoon?: boolean;
   /** No picture column at all (not even the "Image coming soon" frame); the text spans the card. */
   textOnly?: boolean;
   /** Repo, demo, case study. Two at most. */
@@ -84,6 +87,7 @@ export const EXPERIENCE: readonly Entry[] = [
     highlights: [
       "Hender til deg: built a responsive, single-page web application with cross-browser compatible UI components, translating UI/UX designs into a card-based service catalog, map-integrated request forms, and a five-stage status tracker, while structuring the frontend for integration with a Supabase backend to support request submission and service status updates.",
       "CindyScore: built a camera-based web application that tracks the progress of a user doing a Cindy workout, a timer-based workout of 5 pull-ups, 10 push-ups, and 15 squats in under 20 minutes.",
+      "Suwata: built a private journaling web application using React and Next.js featuring daily journal entries, customizable mood tracking, task management with subtasks, and an integrated calendar, with Supabase authentication, PostgreSQL Row-Level Security, photo storage, and Vitest testing.",
     ],
   },
   {
@@ -129,14 +133,14 @@ export const EXPERIENCE: readonly Entry[] = [
   },
 ];
 
-// Placeholders until the real content is in.
+// Projects shown in "What I've Been Working On".
 export const PROJECTS: readonly Entry[] = [
   {
     id: "cindyscore",
     title: "CindyScore",
-    meta: "Project type",
-    summary: "One or two sentences on the problem, what you built, and the result.",
-    tags: ["Tech", "Tech"],
+    summary:
+      "A camera-based web application that tracks the progress of a user doing a Cindy workout, a timer-based workout of 5 pull-ups, 10 push-ups, and 15 squats in under 20 minutes.",
+    tags: ["Next.js", "TypeScript", "MediaPipe", "Supabase", "Tailwind CSS"],
     preview: {
       url: "https://cindyscore.vercel.app/",
       title: "Live preview of CindyScore",
@@ -144,11 +148,26 @@ export const PROJECTS: readonly Entry[] = [
       posterAlt: "CindyScore home screen: the app logo above a large \"Get up, move, do Cindy\" heading.",
     },
   },
-  ...Array.from({ length: 4 }, (_, i) => ({
-    id: `project-${i + 2}`,
-    title: `Project title ${i + 2}`,
-    meta: "Project type",
-    summary: "One or two sentences on the problem, what you built, and the result.",
-    tags: ["Tech", "Tech"],
-  })),
+  {
+    id: "suwata",
+    title: "Suwata",
+    summary:
+      "A private journaling web app for writing daily entries, tracking moods with your own colours, managing to-dos with sub-tasks, and seeing it all on a calendar.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tiptap", "Tailwind CSS"],
+    previewSoon: true,
+  },
+  {
+    id: "hender-til-deg",
+    title: "Hender Til Deg",
+    summary:
+      "\u201CHender til Deg\u201D translates to \u201CHands to You\u201D. Hands to You offers practical help and care services to people who want support in their everyday lives. The goal is to help customers stay at home longer and have an easier, safer everyday life.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Resend"],
+    preview: {
+      url: "https://hender-til-deg.vercel.app/",
+      title: "Live preview of Hender Til Deg",
+      poster: henderPoster,
+      posterAlt:
+        "Hender Til Deg home page: the HTD logo in a navy bar above the Norwegian heading \"Trenger du hjelp i hverdagen?\" next to a heart held by two hands.",
+    },
+  },
 ];
