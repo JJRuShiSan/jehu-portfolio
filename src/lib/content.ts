@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import fesDevice from "@/assets/fes-device.png";
 import cindyPoster from "@/assets/cindyscore-poster.png";
 import henderPoster from "@/assets/hender-til-deg-poster.png";
+import suwataPoster from "@/assets/suwata-poster.png";
 import articleWorkflow from "@/assets/techflow-article-workflow.png";
 import linkedinWorkflow from "@/assets/techflow-linkedin-workflow.png";
 
@@ -154,7 +155,13 @@ export const PROJECTS: readonly Entry[] = [
     summary:
       "A private journaling web app for writing daily entries, tracking moods with your own colours, managing to-dos with sub-tasks, and seeing it all on a calendar.",
     tags: ["Next.js", "TypeScript", "Supabase", "Tiptap", "Tailwind CSS"],
-    previewSoon: true,
+    preview: {
+      url: "https://suwata.vercel.app/",
+      title: "Live preview of Suwata",
+      poster: suwataPoster,
+      posterAlt:
+        "Suwata home page: the Suwata logo and Sign up and Sign in buttons above the heading \"Had a blast? Suwata. Had a bad day? Suwata.\"",
+    },
   },
   {
     id: "hender-til-deg",
