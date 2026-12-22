@@ -7,7 +7,6 @@ import { sectionTone } from "@/lib/site";
 export function ExperienceSection() {
   return (
     <Section id="experience" title="Experience" bleed>
-      {/* Same carousel as Projects so both sections match. With one entry it shows a single card, no controls. */}
       <Carousel
         label="Experience"
         noun="Experience"

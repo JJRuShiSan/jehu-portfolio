@@ -95,7 +95,7 @@ export const EXPERIENCE: readonly Entry[] = [
     id: "techflow",
     title: "Junior Automation Engineer",
     meta: "Techflow.ai GmbH",
-    period: "Jan 2026 – May 2026",
+    period: "Feb 2026 – May 2026",
     summary:
       "Designed and developed AI-driven automation pipelines for content generation using n8n, integrating web search, source gathering, and LLM-based article production.",
     highlights: [
